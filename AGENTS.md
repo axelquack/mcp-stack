@@ -4,30 +4,15 @@ Lead bot: Liv / Visibility: public / Default branch: main / Push: direct
 
 `CLAUDE.md` is a symlink to `AGENTS.md` (`ln -sf AGENTS.md CLAUDE.md`). Edit `AGENTS.md` only. Do not keep a second copy.
 
+<!-- BEGIN generated:role -->
 ## Role
-
-### Project
-
-This repository is a containerized Model Context Protocol proxy. Nginx routes streamable HTTP to a Context7 server and a SearXNG server. The containers do not mount the Docker socket.
-
-### This agent owns
-
-- `docker-compose.yml`, `nginx.conf.template`, and `.env.example` (setting names only).
-- The docs for running this proxy.
-- The public repo-standard files in the file map.
-
-### Out of scope & handoff
-
-- Other repositories. Do not edit agent-platform from this tree. Its handoff folder is handled separately.
-- The SearXNG base URL and the Context7 API key. They belong in the local env file, never in git.
-- Starting, stopping, or reconfiguring containers, hosts, or VMs, unless Axel asks.
-
 
 ### Routing
 
 - **Grok Build (cloud agents):** pure repo work needing no LAN access, delivered as a PR (`exec:grok-build`).
 - **Herdr on `haumea`:** anything touching hosts, VMs, Home Assistant, NAS, or LAN-only services (`exec:herdr-mcp-stack`).
-- **Shared rulebook:** [`grok-bot-stack/docs/agent-rules.md`](https://github.com/axelquack/grok-bot-stack/blob/master/docs/agent-rules.md) (hard limits mirrored in `.grok/config.toml`).
+- **Shared rulebook:** [`grok-bot-stack/docs/agent-rules.md`](https://github.com/axelquack/grok-bot-stack/blob/master/docs/agent-rules.md) (hard limits enforced by the global `PreToolUse` hook).
+<!-- END generated:role -->
 
 ## Start here
 
