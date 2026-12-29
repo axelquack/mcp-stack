@@ -7,6 +7,22 @@ Lead bot: Liv / Visibility: public / Default branch: main / Push: direct
 <!-- BEGIN generated:role -->
 ## Role
 
+### Project
+
+This repository is a containerized Model Context Protocol proxy. Nginx routes streamable HTTP to a Context7 server and a SearXNG server. The containers do not mount the Docker socket.
+
+### This agent owns
+
+- `docker-compose.yml`, `nginx.conf.template`, and `.env.example` (setting names only).
+- The docs for running this proxy.
+- The public repo-standard files in the file map.
+
+### Out of scope & handoff
+
+- Other repositories. Do not edit agent-platform from this tree. Its handoff folder is handled separately.
+- The SearXNG base URL and the Context7 API key. They belong in the local env file, never in git.
+- Starting, stopping, or reconfiguring containers, hosts, or VMs, unless Axel asks.
+
 ### Routing
 
 - **Grok Build (cloud agents):** pure repo work needing no LAN access, delivered as a PR (`exec:grok-build`).
